@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SK-II | Japanese Luxury Skincare for Crystal Clear Skin</title>
-  <meta name="description" content="Discover SK-II Japanese luxury skincare powered by PITERA™. Explore Facial Treatment Essence, SKINPOWER, GenOptics, LXP Ultimate Revival, and personalized skin consultations." />
+  <meta name="description" content="Discover SK-II Japanese luxury skincare powered by PITERA™. Shop Facial Treatment Essence, SKINPOWER, GenOptics, and LXP with live inventory and express checkout." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23c8002e'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='22' font-weight='700'%3ESK-II%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
@@ -30,7 +30,7 @@
 
       <div class="header-actions">
         <button class="icon-action" id="btn-search-toggle" type="button" aria-label="Search Products" title="Search">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
             <path d="M20 20l-4.2-4.2" stroke-linecap="round" />
           </svg>
@@ -40,8 +40,24 @@
           USD $
         </button>
 
+        <button class="header-pill-btn" id="btn-open-inventory" type="button" title="Boutique Inventory & Orders">
+          Inventory
+        </button>
+
+        <button class="header-pill-btn hidden" id="btn-open-orders" type="button" title="My Orders">
+          Orders
+        </button>
+
+        <button class="header-pill-btn" id="btn-account" type="button" title="Account">
+          Sign In
+        </button>
+
+        <button class="icon-action hidden" id="btn-sign-out" type="button" title="Sign Out" aria-label="Sign Out">
+          ⎋
+        </button>
+
         <button class="bag-trigger" id="btn-open-bag" type="button" aria-label="Open Shopping Bag">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M6 8h12l1.2 12.5a1 1 0 0 1-1 1.1H5.8a1 1 0 0 1-1-1.1L6 8Z" />
             <path d="M9 8V6a3 3 0 0 1 6 0v2" />
           </svg>
@@ -49,6 +65,8 @@
         </button>
       </div>
     </div>
+
+    <div class="header-auth-fallback hidden" id="header-auth-fallback"></div>
 
     <!-- Expandable Search Bar -->
     <div class="search-drawer hidden" id="search-drawer">
@@ -130,7 +148,6 @@
           </div>
         </div>
 
-        <!-- Collection Filter Tabs -->
         <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter by collection">
           <button class="filter-tab active" data-category="all" role="tab" aria-selected="true" type="button">All Icons</button>
           <button class="filter-tab" data-category="pitera" role="tab" aria-selected="false" type="button">PITERA™ Essentials</button>
@@ -140,9 +157,7 @@
           <button class="filter-tab" data-category="lxp" role="tab" aria-selected="false" type="button">LXP Haute Luxury</button>
         </div>
 
-        <p class="results-meta" id="results-meta"></p>
-
-        <!-- Product Grid -->
+        <p class="results-meta" id="results-meta">Loading live boutique availability...</p>
         <div class="product-grid" id="product-grid"></div>
       </div>
     </section>
@@ -173,7 +188,6 @@
             one place in the world near pristine Lake Biwa.
           </p>
 
-          <!-- Interactive 3-Step Ritual Tabs -->
           <div class="ritual-box">
             <div class="ritual-tabs" role="tablist" aria-label="Three-step daily ritual">
               <button type="button" class="ritual-tab active" data-step="0">01. Essence</button>
@@ -238,7 +252,6 @@
               </div>
             </div>
 
-            <!-- Live Prescription Output Card -->
             <div class="advisor-result" id="advisor-result">
               <p class="result-eyebrow">YOUR BESPOKE RITUAL</p>
               <h3 class="result-headline" id="advisor-headline">The Crystal Clarity Ritual</h3>
@@ -328,18 +341,18 @@
       </div>
 
       <div class="footer-col">
-        <h3>Boutique Privileges</h3>
+        <h3>Payment &amp; Privileges</h3>
         <ul>
+          <li>Visa, Mastercard, Amex, GCash &amp; Maya</li>
+          <li>Real-Time Boutique Stock Tracking</li>
           <li>Complimentary Express Shipping</li>
-          <li>2 Deluxe PITERA™ Samples per Order</li>
           <li>Signature Red Lacquer Gift Wrap</li>
-          <li>100% Authentic from Shiga, Japan</li>
         </ul>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <p>© 2026 SK-II Flagship Concept Experience. Showcase storefront inspired by SK-II Japanese skincare.</p>
+      <p>© 2026 SK-II Flagship Concept Storefront. Luxury Japanese skincare experience.</p>
     </div>
   </footer>
 
@@ -380,7 +393,6 @@
         <button type="button" class="modal-close" id="btn-close-bag" aria-label="Close bag">✕</button>
       </div>
 
-      <!-- Complimentary Sample Progress -->
       <div class="gift-progress">
         <p class="gift-progress-text" id="gift-progress-text">Add items to unlock your complimentary PITERA™ Travel Trio.</p>
         <div class="progress-track">
@@ -405,28 +417,260 @@
           <strong id="bag-subtotal">$0.00</strong>
         </div>
 
-        <button type="button" class="btn btn-crimson btn-full" id="btn-checkout">Complete Boutique Reservation</button>
+        <button type="button" class="btn btn-crimson btn-full" id="btn-checkout">Proceed to Payment</button>
       </div>
     </div>
   </aside>
+
+  <!-- Payment Gateway Checkout Modal -->
+  <div class="modal-backdrop hidden" id="payment-modal" role="dialog" aria-modal="true" aria-labelledby="payment-heading">
+    <div class="modal-card payment-card">
+      <button type="button" class="modal-close" id="btn-close-payment" aria-label="Close payment checkout">✕</button>
+      <div class="payment-header">
+        <p class="eyebrow">SECURE BOUTIQUE CHECKOUT</p>
+        <h2 class="section-title" id="payment-heading">Delivery &amp; Payment Gateway</h2>
+      </div>
+
+      <div class="sandbox-banner">
+        <span>Sandbox Payment Gateway</span> — Live server authorization &amp; real-time stock deduction (no real card charge).
+      </div>
+
+      <div class="hidden" id="payment-auth-fallback"></div>
+
+      <form id="payment-form" class="payment-grid">
+        <div class="payment-left">
+          <h3 class="pay-subhead">1. Delivery Details</h3>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="ship-name">Full Name</label>
+              <input id="ship-name" type="text" required placeholder="Maria Santos" />
+            </div>
+            <div class="field">
+              <label for="ship-phone">Mobile Number</label>
+              <input id="ship-phone" type="tel" placeholder="0917 123 4567" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="ship-street">Street Address</label>
+            <input id="ship-street" type="text" required placeholder="88 Ayala Avenue, Makati" />
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="ship-city">City</label>
+              <input id="ship-city" type="text" required placeholder="Metro Manila" />
+            </div>
+            <div class="field">
+              <label for="ship-country">Country</label>
+              <input id="ship-country" type="text" value="Philippines" required />
+            </div>
+          </div>
+
+          <h3 class="pay-subhead" style="margin-top:20px;">2. Payment Method</h3>
+          <div class="gw-tabs" id="gw-tabs">
+            <button type="button" class="gw-tab active" data-gateway="sandbox-card">Credit / Debit Card</button>
+            <button type="button" class="gw-tab" data-gateway="sandbox-gcash">GCash</button>
+            <button type="button" class="gw-tab" data-gateway="sandbox-maya">Maya</button>
+          </div>
+
+          <div id="gw-card-fields" class="gw-pane">
+            <div class="gw-card-top">
+              <span class="gw-brands">Visa · Mastercard · Amex · JCB</span>
+              <button type="button" class="link-btn" id="btn-fill-test-card">Fill Sandbox Test Card</button>
+            </div>
+            <div class="field">
+              <label for="pay-card-holder">Name on Card</label>
+              <input id="pay-card-holder" type="text" placeholder="Maria Santos" />
+            </div>
+            <div class="field">
+              <label for="pay-card-number">Card Number</label>
+              <input id="pay-card-number" type="text" inputmode="numeric" placeholder="4242 4242 4242 4242" />
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="pay-card-expiry">Expiry (MM/YY)</label>
+                <input id="pay-card-expiry" type="text" placeholder="12/29" />
+              </div>
+              <div class="field">
+                <label for="pay-card-cvv">CVV</label>
+                <input id="pay-card-cvv" type="password" inputmode="numeric" maxlength="4" placeholder="888" />
+              </div>
+            </div>
+          </div>
+
+          <div id="gw-wallet-fields" class="gw-pane hidden">
+            <div class="field">
+              <label for="pay-wallet-mobile" id="wallet-provider-label">GCash Mobile Number (Philippines)</label>
+              <input id="pay-wallet-mobile" type="tel" placeholder="09171234567" />
+            </div>
+            <p class="wallet-note">Instant e-wallet sandbox authorization with immediate order receipt.</p>
+          </div>
+
+          <div class="form-error hidden" id="payment-error" role="alert"></div>
+        </div>
+
+        <div class="payment-right">
+          <h3 class="pay-subhead">Order Summary</h3>
+          <div class="pay-summary-items" id="pay-summary-items"></div>
+          <div class="summary-row hidden" id="pay-giftwrap-row">
+            <span>Crimson Gift Box</span>
+            <span class="text-crimson">Included</span>
+          </div>
+          <div class="summary-row">
+            <span>Express Delivery</span>
+            <span class="text-crimson">Complimentary</span>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total Due</span>
+            <strong id="pay-summary-total">$0</strong>
+          </div>
+          <button type="submit" class="btn btn-crimson btn-full" id="btn-pay-submit">Authorize &amp; Pay</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- Order Confirmation Modal -->
   <div class="modal-backdrop hidden" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-heading">
     <div class="modal-card confirm-card">
       <button type="button" class="modal-close" id="btn-close-checkout" aria-label="Close confirmation">✕</button>
-      <p class="eyebrow">BOUTIQUE RESERVATION CONFIRMED</p>
-      <h2 class="section-title" id="checkout-heading">Thank You for Choosing SK-II</h2>
+      <p class="eyebrow" id="checkout-order-num">ORDER CONFIRMED</p>
+      <h2 class="section-title" id="checkout-heading">Payment Authorized</h2>
       <p class="confirm-copy" id="checkout-summary"></p>
-      <p class="confirm-note">
-        This is a showcase boutique storefront — no payment was charged. Your selected ritual has been saved for reference.
-      </p>
-      <button type="button" class="btn btn-crimson" id="btn-continue-browsing">Continue Exploring</button>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-crimson" id="btn-view-my-orders">View My Orders</button>
+        <button type="button" class="btn btn-outline-dark" id="btn-continue-browsing">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Orders Modal -->
+  <div class="modal-backdrop hidden" id="orders-modal" role="dialog" aria-modal="true" aria-labelledby="orders-heading">
+    <div class="modal-card orders-card">
+      <button type="button" class="modal-close" id="btn-close-orders" aria-label="Close orders">✕</button>
+      <div class="modal-pad">
+        <p class="eyebrow">PERSONAL HISTORY</p>
+        <h2 class="section-title" id="orders-heading">My Boutique Orders</h2>
+        <div class="my-orders-list" id="my-orders-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boutique Inventory & Orders Management Console -->
+  <div class="modal-backdrop hidden" id="inventory-modal" role="dialog" aria-modal="true" aria-labelledby="inventory-heading">
+    <div class="modal-card inventory-card">
+      <button type="button" class="modal-close" id="btn-close-inventory" aria-label="Close inventory console">✕</button>
+
+      <div class="inv-head">
+        <div>
+          <p class="eyebrow">BOUTIQUE OPERATIONS</p>
+          <h2 class="section-title" id="inventory-heading">Inventory &amp; Payment Console</h2>
+          <p class="inv-status-note" id="admin-status-note">Real-time stock &amp; order management</p>
+        </div>
+        <button type="button" class="btn btn-outline-dark btn-sm" id="btn-refresh-admin">Refresh</button>
+      </div>
+
+      <!-- Auth Gate (only shown if signed out or non-admin) -->
+      <div class="inv-gate hidden" id="inventory-auth-gate">
+        <p id="inventory-gate-msg"></p>
+        <button type="button" class="btn btn-crimson" id="btn-inventory-signin">Sign in with Google</button>
+        <div class="hidden" id="inventory-auth-fallback" style="margin-top:16px;"></div>
+      </div>
+
+      <!-- Main Admin Console Body -->
+      <div id="inventory-console-body" class="hidden">
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <span class="kpi-label">Paid Revenue</span>
+            <strong class="kpi-val" id="kpi-revenue">$0</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Orders</span>
+            <strong class="kpi-val" id="kpi-orders">0</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Vault Units</span>
+            <strong class="kpi-val" id="kpi-units">0</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Low / Out Alerts</span>
+            <strong class="kpi-val text-crimson" id="kpi-low">0</strong>
+          </div>
+        </div>
+
+        <div class="admin-tabs" id="admin-tabs">
+          <button type="button" class="admin-tab active" data-admin-tab="inventory">Stock &amp; SKUs</button>
+          <button type="button" class="admin-tab" data-admin-tab="orders">Orders &amp; Refunds</button>
+          <button type="button" class="admin-tab" data-admin-tab="logs">Movement Audit Log</button>
+        </div>
+
+        <!-- Tab 1: Stock & SKUs -->
+        <div id="admin-pane-inventory">
+          <div class="table-wrap">
+            <table class="inv-table">
+              <thead>
+                <tr>
+                  <th>Product / SKU</th>
+                  <th>Status</th>
+                  <th>Stock</th>
+                  <th>Price (USD)</th>
+                  <th>Alert ≤</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-inventory-tbody"></tbody>
+            </table>
+          </div>
+
+          <details class="new-prod-details">
+            <summary>+ Add New Skincare Creation to Live Catalog</summary>
+            <form id="new-product-form" class="new-prod-form">
+              <input id="np-name" type="text" placeholder="Product Name (e.g. PITERA™ Mist)" required />
+              <input id="np-subtitle" type="text" placeholder="Short Subtitle" required />
+              <select id="np-category">
+                <option value="pitera">PITERA™ Essentials</option>
+                <option value="skinpower">SKINPOWER</option>
+                <option value="genoptics">GenOptics</option>
+                <option value="sets">Gift Sets</option>
+                <option value="lxp">LXP Haute Luxury</option>
+              </select>
+              <input id="np-size" type="text" placeholder="Size (e.g. 50 mL)" required />
+              <input id="np-price" type="number" min="1" placeholder="Price USD" required />
+              <input id="np-stock" type="number" min="0" placeholder="Initial Stock" required />
+              <button type="submit" class="btn btn-crimson btn-sm" id="btn-create-product">Create SKU</button>
+            </form>
+          </details>
+        </div>
+
+        <!-- Tab 2: Orders & Refunds -->
+        <div id="admin-pane-orders" class="hidden">
+          <div id="admin-orders-list" class="admin-orders-list"></div>
+        </div>
+
+        <!-- Tab 3: Movement Audit Log -->
+        <div id="admin-pane-logs" class="hidden">
+          <div class="table-wrap">
+            <table class="inv-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Type</th>
+                  <th>SKU</th>
+                  <th>Change</th>
+                  <th>Balance</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="admin-logs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
   <!-- Refined Toast Notification -->
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/app.bundle.js"></script>
 </body>
 </html>

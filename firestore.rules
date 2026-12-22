@@ -1,0 +1,96 @@
+rules_version = '2';
+
+// Assumed Data Model:
+//   Collection products (ID: product slug, e.g. "fte") ->
+//     id: string (required, <= 64), skuPrefix: string (required, <= 24),
+//     name: string (required, <= 140), collection: string (required, <= 80),
+//     category: string (required, <= 40), subtitle: string (optional, <= 180),
+//     badge: string (optional, <= 40), badgeTone: string (optional, <= 20),
+//     rating: number (optional), reviews: int (optional),
+//     image: string (required, <= 200), description: string (optional, <= 1000),
+//     highlights: list (optional), variants: list (required, SKU/size/priceUsd/stock/lowStockThreshold),
+//     active: bool (required), updatedAt: string (required, ISO-8601)
+//   Collection orders (ID: auto-ID) ->
+//     id: string (required), orderNumber: string (required, <= 40),
+//     ownerId: string (required, immutable, <= 128), customerEmail: string (required, <= 200),
+//     customerName: string (required, <= 120), shippingAddress: map (required),
+//     items: list (required), currency: string (required, "USD"|"PHP"),
+//     subtotalUsd: number (required, >= 0), giftWrap: bool (required),
+//     payment: map (required, gateway/status/transactionId/methodLabel/last4),
+//     fulfillmentStatus: string (required, "processing"|"shipped"|"delivered"|"refunded"),
+//     createdAt: string (required, immutable), updatedAt: string (required)
+//   Collection inventory_logs (ID: auto-ID) ->
+//     productId: string (required, <= 64), productName: string (optional, <= 140),
+//     sku: string (required, <= 40), size: string (optional, <= 40),
+//     type: string (required, "sale"|"restock"|"adjustment"|"refund"|"seed"),
+//     delta: int (required), previousStock: int (required, >= 0), newStock: int (required, >= 0),
+//     reason: string (optional, <= 240), actorEmail: string (required, <= 200),
+//     createdAt: string (required, immutable)
+//   Collection users (ID: Firebase Auth UID) ->
+//     uid: string (required, immutable == document ID), email: string (required, <= 200),
+//     displayName: string (optional, <= 120), role: string (required, "customer"|"admin"),
+//     updatedAt: string (required)
+//
+// Access Matrix:
+//   Collection products -> get, list: public storefront visitors (active catalog & stock);
+//                          create, update, delete: server-only (Admin SDK via server.js)
+//   Collection orders -> get, list: order owner (resource.data.ownerId == request.auth.uid) or verified admin;
+//                        create, update, delete: server-only (Admin SDK transactional checkout/refunds)
+//   Collection inventory_logs -> get, list: verified admin only;
+//                                create, update, delete: server-only (Admin SDK audit writer)
+//   Collection users -> get: owner (request.auth.uid == userId) or verified admin;
+//                       list: verified admin only;
+//                       create, update, delete: server-only (Admin SDK /api/auth/sync)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email == 'alvinjchua@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // Publicly browsable storefront catalog (contains only non-PII product & stock data).
+    // All stock changes, pricing updates, and SKU creations go through server.js Admin SDK.
+    match /products/{productId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    // Customer orders contain PII & payment metadata; readable only by owner or verified store admin.
+    // Client queries filter by where('ownerId', '==', user.uid). Writes are server-only.
+    match /orders/{orderId} {
+      allow get, list: if isAuthenticated()
+        && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create, update, delete: if false;
+    }
+
+    // Stock movement audit logs contain operator emails; readable only by verified store admin.
+    // Writes are server-only via atomic inventory transactions.
+    match /inventory_logs/{logId} {
+      allow get, list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // User profiles hold email and role; readable only by the account owner or verified store admin.
+    // Writes are server-only via /api/auth/sync to prevent client-side role escalation.
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // Default deny for all other paths.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,11 +1,18 @@
 {
   "name": "sk-ii-skincare",
-  "version": "1.0.0",
-  "description": "SK-II Japanese Luxury Skincare Flagship Storefront",
+  "version": "2.0.0",
+  "description": "SK-II Japanese Luxury Skincare Flagship with Payment Gateway & Inventory Management",
   "main": "server.js",
   "scripts": {
+    "build": "bun build src/client/app.js --outfile=public/js/app.bundle.js --target=browser --minify",
     "start": "node server.js",
     "dev": "node server.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.2.0"
+  },
+  "devDependencies": {
+    "firebase": "^11.6.0"
   },
   "license": "MIT"
 }

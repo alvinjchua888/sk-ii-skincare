@@ -1,0 +1,262 @@
+{
+  "entities": {
+    "Product": {
+      "title": "SK-II Product & Inventory",
+      "description": "Catalog skincare product with per-size SKU pricing and real-time stock quantities",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable product slug identifier",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "skuPrefix": {
+          "type": "string",
+          "description": "SKU code prefix for inventory tracking",
+          "maxLength": 24
+        },
+        "name": {
+          "type": "string",
+          "description": "Product display title",
+          "maxLength": 140
+        },
+        "collection": {
+          "type": "string",
+          "description": "Brand collection name",
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "description": "Filter category key",
+          "maxLength": 40
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Short descriptive tagline",
+          "maxLength": 180
+        },
+        "badge": {
+          "type": "string",
+          "description": "Merchandising badge text",
+          "maxLength": 40
+        },
+        "badgeTone": {
+          "type": "string",
+          "description": "Optional badge color theme",
+          "maxLength": 20
+        },
+        "rating": {
+          "type": "number",
+          "description": "Average star rating"
+        },
+        "reviews": {
+          "type": "integer",
+          "description": "Verified review count"
+        },
+        "image": {
+          "type": "string",
+          "description": "Local studio image path",
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed editorial description",
+          "maxLength": 1000
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Key formula highlights"
+        },
+        "variants": {
+          "type": "array",
+          "description": "Size variants with sku, size, priceUsd, stock, and lowStockThreshold"
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether visible in storefront catalog"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO 8601 timestamp of last update"
+        }
+      },
+      "required": ["id", "skuPrefix", "name", "collection", "category", "image", "variants", "active", "updatedAt"]
+    },
+    "Order": {
+      "title": "Customer Boutique Order",
+      "description": "Persisted order with verified payment gateway transaction and purchased SKUs",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "description": "Human-readable order code",
+          "maxLength": 40
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the customer who placed the order",
+          "maxLength": 128
+        },
+        "customerEmail": {
+          "type": "string",
+          "description": "Customer email address",
+          "maxLength": 200
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer full name",
+          "maxLength": 120
+        },
+        "shippingAddress": {
+          "type": "object",
+          "description": "Delivery address details"
+        },
+        "items": {
+          "type": "array",
+          "description": "Purchased product SKUs, quantities, and prices"
+        },
+        "currency": {
+          "type": "string",
+          "description": "Display currency used at checkout (USD or PHP)",
+          "maxLength": 8
+        },
+        "subtotalUsd": {
+          "type": "number",
+          "description": "Order subtotal in USD"
+        },
+        "giftWrap": {
+          "type": "boolean",
+          "description": "Whether crimson lacquer gift wrap was selected"
+        },
+        "payment": {
+          "type": "object",
+          "description": "Payment gateway authorization receipt"
+        },
+        "fulfillmentStatus": {
+          "type": "string",
+          "description": "Order fulfillment lifecycle state (processing, shipped, delivered, refunded)",
+          "maxLength": 24
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO 8601 order creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO 8601 order update timestamp"
+        }
+      },
+      "required": ["orderNumber", "ownerId", "customerEmail", "items", "currency", "subtotalUsd", "payment", "fulfillmentStatus", "createdAt", "updatedAt"]
+    },
+    "InventoryLog": {
+      "title": "Inventory Stock Movement Log",
+      "description": "Immutable audit record of sales deductions, restocks, manual adjustments, and refunds",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "description": "Target product document ID",
+          "maxLength": 64
+        },
+        "productName": {
+          "type": "string",
+          "description": "Product name snapshot",
+          "maxLength": 140
+        },
+        "sku": {
+          "type": "string",
+          "description": "Variant SKU code",
+          "maxLength": 40
+        },
+        "size": {
+          "type": "string",
+          "description": "Variant size label",
+          "maxLength": 40
+        },
+        "type": {
+          "type": "string",
+          "description": "Movement type: sale, restock, adjustment, refund, seed",
+          "maxLength": 24
+        },
+        "delta": {
+          "type": "integer",
+          "description": "Signed quantity change"
+        },
+        "previousStock": {
+          "type": "integer",
+          "description": "Stock quantity before change"
+        },
+        "newStock": {
+          "type": "integer",
+          "description": "Stock quantity after change"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Human-readable explanation",
+          "maxLength": 240
+        },
+        "actorEmail": {
+          "type": "string",
+          "description": "Email of customer or admin responsible for the movement",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO 8601 timestamp"
+        }
+      },
+      "required": ["productId", "sku", "type", "delta", "previousStock", "newStock", "actorEmail", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "Boutique Account Profile",
+      "description": "Server-managed user role and identity record",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "description": "Verified account email",
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "description": "Access role: customer or admin",
+          "maxLength": 20
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO 8601 timestamp"
+        }
+      },
+      "required": ["uid", "email", "role", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Publicly readable SK-II product catalog and live stock counts; server-only writes"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Customer orders readable by owner or store admin; server-only writes"
+    },
+    "/inventory_logs/{logId}": {
+      "schema": "InventoryLog",
+      "description": "Stock movement audit logs readable by store admin; server-only writes"
+    },
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "User role profiles readable by owner or store admin; server-only writes"
+    }
+  }
+}

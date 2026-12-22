@@ -1,0 +1,9 @@
+{
+  "apiKey": "YOUR_FIREBASE_WEB_API_KEY",
+  "appId": "YOUR_FIREBASE_WEB_APP_ID",
+  "authDomain": "YOUR_PROJECT_ID.firebaseapp.com",
+  "messagingSenderId": "YOUR_PROJECT_NUMBER",
+  "projectId": "YOUR_PROJECT_ID",
+  "storageBucket": "YOUR_PROJECT_ID.firebasestorage.app",
+  "firestoreDatabaseId": "sk-ii-skincare-db"
+}
