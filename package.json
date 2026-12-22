@@ -1,0 +1,11 @@
+{
+  "name": "sk-ii-skincare",
+  "version": "1.0.0",
+  "description": "SK-II Japanese Luxury Skincare Flagship Storefront",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "license": "MIT"
+}
