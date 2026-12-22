@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SK-II | Japanese Luxury Skincare for Crystal Clear Skin</title>
+  <meta name="description" content="Discover SK-II Japanese luxury skincare powered by PITERA™. Explore Facial Treatment Essence, SKINPOWER, GenOptics, LXP Ultimate Revival, and personalized skin consultations." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23c8002e'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='22' font-weight='700'%3ESK-II%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Top Complimentary Offer Ribbon -->
+  <div class="announcement-bar" role="region" aria-label="Boutique Privileges">
+    <p>Complimentary Express Delivery &amp; 2 Deluxe PITERA™ Samples on Every Order &nbsp;•&nbsp; Crafted Exclusively in Shiga, Japan</p>
+  </div>
+
+  <!-- Sticky Flagship Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-logo" aria-label="SK-II Home">SK-II</a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#catalog" class="nav-link" data-filter="all">Bestsellers</a>
+        <a href="#pitera-story" class="nav-link">PITERA™</a>
+        <a href="#catalog" class="nav-link" data-filter="skinpower">SKINPOWER</a>
+        <a href="#catalog" class="nav-link" data-filter="genoptics">GenOptics</a>
+        <a href="#lxp-showcase" class="nav-link">LXP</a>
+        <a href="#skin-advisor" class="nav-link">Skin Advisor</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-action" id="btn-search-toggle" type="button" aria-label="Search Products" title="Search">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-4.2-4.2" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button class="currency-toggle" id="btn-currency" type="button" aria-label="Switch Currency" title="Toggle USD / PHP">
+          USD $
+        </button>
+
+        <button class="bag-trigger" id="btn-open-bag" type="button" aria-label="Open Shopping Bag">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 8h12l1.2 12.5a1 1 0 0 1-1 1.1H5.8a1 1 0 0 1-1-1.1L6 8Z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="bag-count" id="bag-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="search-drawer hidden" id="search-drawer">
+      <div class="search-drawer-inner">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search Facial Treatment Essence, SKINPOWER, GenOptics, LXP..."
+          aria-label="Search skincare catalog"
+        />
+        <button type="button" class="search-close" id="btn-search-close" aria-label="Close Search">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-Bleed Luxury Editorial Hero -->
+    <section class="hero" aria-label="Featured Campaign">
+      <img
+        src="/images/hero-essence.jpg"
+        alt="Iconic frosted glass SK-II Facial Treatment Essence bottle on a crimson marble pedestal surrounded by glistening water"
+        class="hero-media"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow">THE ICONIC MIRACLE WATER</p>
+        <h1 class="hero-title">Crystal Clear Skin.<br />Crafted by PITERA™.</h1>
+        <p class="hero-copy">
+          Over 90% naturally derived PITERA™ bio-ingredient, brimming with 50+ micronutrients
+          to elevate hydration, radiance, and skin resilience across ten surface layers.
+        </p>
+        <div class="hero-cta-group">
+          <button type="button" class="btn btn-crimson" id="btn-hero-shop">Shop Facial Treatment Essence</button>
+          <a href="#skin-advisor" class="btn btn-outline-light">Take Skin Consultation</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heritage Numbers Bar -->
+    <section class="pillars-bar" aria-label="SK-II Heritage Highlights">
+      <div class="container pillars-grid">
+        <div class="pillar-item">
+          <span class="pillar-num">90%+</span>
+          <span class="pillar-label">Pure PITERA™ in Every Bottle of Facial Treatment Essence</span>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-num">50+</span>
+          <span class="pillar-label">Vitamins, Amino Acids, Minerals &amp; Organic Acids</span>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-num">40+ Yrs</span>
+          <span class="pillar-label">Exclusively Fermented Beside Lake Biwa in Shiga, Japan</span>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-num">4.8 ★</span>
+          <span class="pillar-label">Loved by Millions Seeking Luminous Bare Skin</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Product Catalog -->
+    <section class="catalog-section" id="catalog" aria-label="Skincare Catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">JAPANESE SKINCARE ICONS</p>
+            <h2 class="section-title">Curated Bestsellers &amp; Collections</h2>
+          </div>
+          <div class="sort-wrap">
+            <label for="sort-select" class="sort-label">Sort by</label>
+            <select id="sort-select" class="sort-select">
+              <option value="featured">Featured</option>
+              <option value="rating">Highest Rated</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Collection Filter Tabs -->
+        <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter by collection">
+          <button class="filter-tab active" data-category="all" role="tab" aria-selected="true" type="button">All Icons</button>
+          <button class="filter-tab" data-category="pitera" role="tab" aria-selected="false" type="button">PITERA™ Essentials</button>
+          <button class="filter-tab" data-category="skinpower" role="tab" aria-selected="false" type="button">SKINPOWER</button>
+          <button class="filter-tab" data-category="genoptics" role="tab" aria-selected="false" type="button">GenOptics</button>
+          <button class="filter-tab" data-category="sets" role="tab" aria-selected="false" type="button">Gift Sets</button>
+          <button class="filter-tab" data-category="lxp" role="tab" aria-selected="false" type="button">LXP Haute Luxury</button>
+        </div>
+
+        <p class="results-meta" id="results-meta"></p>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- The Origin of PITERA™ Editorial Story & Ritual -->
+    <section class="story-section" id="pitera-story" aria-label="The Origin of PITERA">
+      <div class="container story-grid">
+        <div class="story-media-wrap">
+          <img
+            src="/images/story-pitera.jpg"
+            alt="Crystal clear water flowing into a stone basin beside a frosted glass vessel in Shiga, Japan"
+            class="story-image"
+          />
+          <div class="story-caption">Shiga Prefecture, Japan — Homestead of PITERA™</div>
+        </div>
+
+        <div class="story-body">
+          <p class="eyebrow">THE SECRET OF PITERA™</p>
+          <h2 class="section-title">Beauty Shaped by Hands That Make</h2>
+          <p class="story-text">
+            In the 1970s, SK-II scientists visited a traditional sake brewery in Japan and noticed
+            something extraordinary: while the elderly brewers had aged faces, their hands remained
+            remarkably soft, luminous, and youthful from daily contact with yeast fermentation.
+          </p>
+          <p class="story-text">
+            After years studying 350 yeast strains, a single strain revealed PITERA™ — a proprietary
+            bio-ingredient closely resembling skin’s Natural Moisturizing Factors, crafted in only
+            one place in the world near pristine Lake Biwa.
+          </p>
+
+          <!-- Interactive 3-Step Ritual Tabs -->
+          <div class="ritual-box">
+            <div class="ritual-tabs" role="tablist" aria-label="Three-step daily ritual">
+              <button type="button" class="ritual-tab active" data-step="0">01. Essence</button>
+              <button type="button" class="ritual-tab" data-step="1">02. Target Serum</button>
+              <button type="button" class="ritual-tab" data-step="2">03. Seal &amp; Plump</button>
+            </div>
+            <div class="ritual-panel" id="ritual-panel">
+              <h3 class="ritual-step-title" id="ritual-step-title">Pat PITERA™ Facial Treatment Essence</h3>
+              <p class="ritual-step-copy" id="ritual-step-copy">
+                Pour 2–3 shakes into your palms and press gently across face and neck morning and
+                evening until absorbed. Prepares skin to drink in every step that follows.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Magic Skin Advisor -->
+    <section class="advisor-section" id="skin-advisor" aria-label="Magic Skin Advisor Consultation">
+      <div class="container">
+        <div class="advisor-shell">
+          <div class="advisor-intro">
+            <p class="eyebrow">PERSONALIZED CONSULTATION</p>
+            <h2 class="section-title">Magic Skin Advisor</h2>
+            <p class="advisor-sub">
+              Answer three quick questions to receive your bespoke Morning &amp; Evening PITERA™
+              ritual curated for your skin’s exact goals.
+            </p>
+          </div>
+
+          <div class="advisor-grid">
+            <div class="advisor-questions" id="advisor-questions">
+              <div class="question-block">
+                <span class="q-num">01</span>
+                <label class="q-title">What is your primary skin goal?</label>
+                <div class="choice-row" data-question="goal">
+                  <button type="button" class="choice-btn active" data-value="clarity">Crystal Clarity &amp; Glow</button>
+                  <button type="button" class="choice-btn" data-value="firmness">Firmness &amp; Anti-Aging</button>
+                  <button type="button" class="choice-btn" data-value="brightening">Brightening &amp; Dark Spots</button>
+                  <button type="button" class="choice-btn" data-value="luxury">Intensive Luxury Renewal</button>
+                </div>
+              </div>
+
+              <div class="question-block">
+                <span class="q-num">02</span>
+                <label class="q-title">How does your skin feel most days?</label>
+                <div class="choice-row" data-question="skinType">
+                  <button type="button" class="choice-btn active" data-value="balanced">Balanced / Combination</button>
+                  <button type="button" class="choice-btn" data-value="dry">Dry &amp; Dehydrated</button>
+                  <button type="button" class="choice-btn" data-value="sensitive">Delicate &amp; Tired</button>
+                </div>
+              </div>
+
+              <div class="question-block">
+                <span class="q-num">03</span>
+                <label class="q-title">How familiar are you with PITERA™?</label>
+                <div class="choice-row" data-question="experience">
+                  <button type="button" class="choice-btn active" data-value="first">First-Time Explorer</button>
+                  <button type="button" class="choice-btn" data-value="devotee">Everyday Ritualist</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Prescription Output Card -->
+            <div class="advisor-result" id="advisor-result">
+              <p class="result-eyebrow">YOUR BESPOKE RITUAL</p>
+              <h3 class="result-headline" id="advisor-headline">The Crystal Clarity Ritual</h3>
+              <p class="result-summary" id="advisor-summary"></p>
+              <div class="advisor-products" id="advisor-products"></div>
+              <div class="advisor-footer">
+                <div class="advisor-total">
+                  <span>Complete Ritual</span>
+                  <strong id="advisor-total-price">$0</strong>
+                </div>
+                <button type="button" class="btn btn-crimson" id="btn-add-ritual">Add Full Ritual to Bag</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LXP Haute Luxury Spotlight -->
+    <section class="lxp-section" id="lxp-showcase" aria-label="LXP Ultimate Revival Collection">
+      <div class="container lxp-grid">
+        <div class="lxp-content">
+          <p class="lxp-eyebrow">HAUTE SKINCARE ARTISANSHIP</p>
+          <h2 class="lxp-title">LXP Ultimate Revival</h2>
+          <p class="lxp-copy">
+            Crafted with SK-II’s highest concentration of PITERA™ and Golden Silk Essence.
+            Inspired by Japanese Kintsugi artistry — transforming time itself into luminous,
+            sculpted resilience.
+          </p>
+          <div class="lxp-actions">
+            <button type="button" class="btn btn-gold" id="btn-lxp-quickview">Explore LXP Revival Cream</button>
+            <button type="button" class="btn btn-outline-light" id="btn-lxp-add">Add to Bag — <span id="lxp-price-inline">$440</span></button>
+          </div>
+        </div>
+        <div class="lxp-media">
+          <img
+            src="/images/product-lxp.jpg"
+            alt="Faceted crystal and champagne-gold LXP Ultimate Revival Cream jar on travertine stone"
+            class="lxp-image"
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Refined Luxury Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand-logo footer-logo">SK-II</a>
+        <p class="footer-desc">
+          Over four decades of Japanese skincare mastery, dedicated to transforming bare skin into
+          luminous, crystal-clear radiance.
+        </p>
+        <form class="newsletter-form" id="newsletter-form">
+          <label for="newsletter-email" class="sr-only">Email address for boutique updates</label>
+          <input
+            type="email"
+            id="newsletter-email"
+            class="newsletter-input"
+            placeholder="Join the Crystal Club (enter email)"
+            required
+          />
+          <button type="submit" class="btn btn-crimson btn-sm">Join</button>
+        </form>
+      </div>
+
+      <div class="footer-col">
+        <h3>Collections</h3>
+        <ul>
+          <li><a href="#catalog" data-filter="pitera">PITERA™ Essentials</a></li>
+          <li><a href="#catalog" data-filter="skinpower">SKINPOWER Re-New</a></li>
+          <li><a href="#catalog" data-filter="genoptics">GenOptics InfinitAura</a></li>
+          <li><a href="#catalog" data-filter="lxp">LXP Ultimate Revival</a></li>
+          <li><a href="#catalog" data-filter="sets">Value &amp; Intro Kits</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Discover</h3>
+        <ul>
+          <li><a href="#pitera-story">The Origin of PITERA™</a></li>
+          <li><a href="#skin-advisor">Magic Skin Advisor</a></li>
+          <li><a href="#pitera-story">Three-Step Japanese Ritual</a></li>
+          <li><a href="#lxp-showcase">Shiga Craftsmanship</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Boutique Privileges</h3>
+        <ul>
+          <li>Complimentary Express Shipping</li>
+          <li>2 Deluxe PITERA™ Samples per Order</li>
+          <li>Signature Red Lacquer Gift Wrap</li>
+          <li>100% Authentic from Shiga, Japan</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 SK-II Flagship Concept Experience. Showcase storefront inspired by SK-II Japanese skincare.</p>
+    </div>
+  </footer>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal-backdrop hidden" id="quickview-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+    <div class="modal-card quickview-card">
+      <button type="button" class="modal-close" id="btn-close-qv" aria-label="Close product details">✕</button>
+      <div class="qv-grid">
+        <div class="qv-media">
+          <img id="qv-img" src="" alt="" />
+        </div>
+        <div class="qv-details">
+          <p class="qv-badge" id="qv-badge"></p>
+          <h2 class="qv-title" id="qv-title"></h2>
+          <p class="qv-subtitle" id="qv-subtitle"></p>
+          <div class="qv-rating" id="qv-rating"></div>
+          <p class="qv-price" id="qv-price"></p>
+          <p class="qv-desc" id="qv-desc"></p>
+
+          <div class="qv-sizes">
+            <span class="qv-label">Select Size</span>
+            <div class="size-options" id="qv-size-options"></div>
+          </div>
+
+          <div class="qv-highlights" id="qv-highlights"></div>
+
+          <button type="button" class="btn btn-crimson btn-full" id="btn-qv-add">Add to Shopping Bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <aside class="drawer-backdrop hidden" id="bag-drawer" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2>Your Shopping Bag</h2>
+        <button type="button" class="modal-close" id="btn-close-bag" aria-label="Close bag">✕</button>
+      </div>
+
+      <!-- Complimentary Sample Progress -->
+      <div class="gift-progress">
+        <p class="gift-progress-text" id="gift-progress-text">Add items to unlock your complimentary PITERA™ Travel Trio.</p>
+        <div class="progress-track">
+          <div class="progress-fill" id="gift-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="bag-items" id="bag-items"></div>
+
+      <div class="drawer-foot" id="bag-footer">
+        <label class="giftwrap-toggle">
+          <input type="checkbox" id="giftwrap-checkbox" />
+          <span>Include Complimentary SK-II Crimson Gift Box &amp; Ribbon</span>
+        </label>
+
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span class="text-crimson">Complimentary</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Estimated Total</span>
+          <strong id="bag-subtotal">$0.00</strong>
+        </div>
+
+        <button type="button" class="btn btn-crimson btn-full" id="btn-checkout">Complete Boutique Reservation</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Order Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-heading">
+    <div class="modal-card confirm-card">
+      <button type="button" class="modal-close" id="btn-close-checkout" aria-label="Close confirmation">✕</button>
+      <p class="eyebrow">BOUTIQUE RESERVATION CONFIRMED</p>
+      <h2 class="section-title" id="checkout-heading">Thank You for Choosing SK-II</h2>
+      <p class="confirm-copy" id="checkout-summary"></p>
+      <p class="confirm-note">
+        This is a showcase boutique storefront — no payment was charged. Your selected ritual has been saved for reference.
+      </p>
+      <button type="button" class="btn btn-crimson" id="btn-continue-browsing">Continue Exploring</button>
+    </div>
+  </div>
+
+  <!-- Refined Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
