@@ -143,6 +143,7 @@ function showEmbeddedAuthFallback(containerEl, message) {
       </a>
     </div>`;
   containerEl.classList.remove('hidden');
+  containerEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 async function promptGoogleSignIn(fallbackEl = null) {
@@ -657,6 +658,17 @@ function closeBag() {
 
 // ==================== PAYMENT GATEWAY MODAL ====================
 
+function showPaymentError(message, focusEl = null) {
+  const errEl = document.getElementById('payment-error');
+  errEl.textContent = message;
+  errEl.classList.remove('hidden');
+  errEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  if (focusEl && typeof focusEl.focus === 'function') {
+    focusEl.focus({ preventScroll: true });
+  }
+  showToast(message);
+}
+
 function openPaymentModal() {
   if (state.bag.length === 0) {
     showToast('Add a skincare creation to your bag first');
@@ -664,17 +676,24 @@ function openPaymentModal() {
   }
   closeBag();
 
+  const modalEl = document.getElementById('payment-modal');
+  const cardEl = modalEl.querySelector('.payment-card');
   const errEl = document.getElementById('payment-error');
+  const submitBtn = document.getElementById('btn-pay-submit');
   errEl.classList.add('hidden');
   document.getElementById('payment-auth-fallback').classList.add('hidden');
+  submitBtn.disabled = false;
 
   if (state.user) {
     const nameInput = document.getElementById('ship-name');
     if (!nameInput.value) nameInput.value = state.user.displayName || '';
+    const cardHolderInput = document.getElementById('pay-card-holder');
+    if (!cardHolderInput.value) cardHolderInput.value = state.user.displayName || '';
   }
 
   renderPaymentSummary();
-  document.getElementById('payment-modal').classList.remove('hidden');
+  modalEl.classList.remove('hidden');
+  if (cardEl) cardEl.scrollTop = 0;
 }
 
 function closePaymentModal() {
@@ -710,6 +729,7 @@ function selectPaymentGateway(gateway) {
   document.getElementById('gw-wallet-fields').classList.toggle('hidden', gateway === 'sandbox-card');
   const walletLabel = gateway === 'sandbox-gcash' ? 'GCash' : 'Maya';
   document.getElementById('wallet-provider-label').textContent = `${walletLabel} Mobile Number (Philippines)`;
+  document.getElementById('payment-error').classList.add('hidden');
 }
 
 async function handlePaymentSubmit(e) {
@@ -720,34 +740,112 @@ async function handlePaymentSubmit(e) {
   errEl.classList.add('hidden');
   fallbackEl.classList.add('hidden');
 
-  // Deferred Google Sign-In on first purchase if visitor is not yet signed in
-  if (!auth.currentUser) {
-    const signedIn = await promptGoogleSignIn(fallbackEl);
-    if (!signedIn) return;
-    renderPaymentSummary();
+  if (state.bag.length === 0) {
+    showPaymentError('Your shopping bag is empty. Please add an item first.');
+    return;
   }
 
+  // Ensure Firebase Auth is initialized before checking currentUser
+  try {
+    await initFirebase();
+  } catch (err) {
+    showPaymentError(err.message || 'Unable to connect to checkout service. Please refresh and try again.');
+    return;
+  }
+
+  // Deferred Google Sign-In on first purchase if visitor is not yet signed in
+  if (!auth?.currentUser) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Opening Google Sign-In...';
+    const signedIn = await promptGoogleSignIn(fallbackEl);
+    submitBtn.disabled = false;
+    renderPaymentSummary();
+    if (!signedIn) {
+      if (fallbackEl.classList.contains('hidden')) {
+        showPaymentError('Please sign in with Google to complete your payment.');
+      }
+      return;
+    }
+    const nameInput = document.getElementById('ship-name');
+    if (!nameInput.value && state.user?.displayName) {
+      nameInput.value = state.user.displayName;
+    }
+    const cardHolderInput = document.getElementById('pay-card-holder');
+    if (!cardHolderInput.value && state.user?.displayName) {
+      cardHolderInput.value = state.user.displayName;
+    }
+  }
+
+  const shipNameEl = document.getElementById('ship-name');
+  const shipStreetEl = document.getElementById('ship-street');
+  const shipCityEl = document.getElementById('ship-city');
+  const shipCountryEl = document.getElementById('ship-country');
+
   const shippingAddress = {
-    fullName: document.getElementById('ship-name').value.trim(),
+    fullName: shipNameEl.value.trim(),
     phone: document.getElementById('ship-phone').value.trim(),
-    street: document.getElementById('ship-street').value.trim(),
-    city: document.getElementById('ship-city').value.trim(),
-    country: document.getElementById('ship-country').value.trim() || 'Philippines',
+    street: shipStreetEl.value.trim(),
+    city: shipCityEl.value.trim(),
+    country: shipCountryEl.value.trim() || 'Philippines',
   };
 
-  const payment =
-    state.paymentGateway === 'sandbox-card'
-      ? {
-          gateway: 'sandbox-card',
-          cardHolder: document.getElementById('pay-card-holder').value.trim(),
-          cardNumber: document.getElementById('pay-card-number').value.trim(),
-          expiry: document.getElementById('pay-card-expiry').value.trim(),
-          cvv: document.getElementById('pay-card-cvv').value.trim(),
-        }
-      : {
-          gateway: state.paymentGateway,
-          walletMobile: document.getElementById('pay-wallet-mobile').value.trim(),
-        };
+  if (!shippingAddress.fullName) {
+    showPaymentError('Please enter your full name for delivery.', shipNameEl);
+    return;
+  }
+  if (!shippingAddress.street) {
+    showPaymentError('Please enter your delivery street address.', shipStreetEl);
+    return;
+  }
+  if (!shippingAddress.city) {
+    showPaymentError('Please enter your delivery city.', shipCityEl);
+    return;
+  }
+
+  let payment;
+  if (state.paymentGateway === 'sandbox-card') {
+    const holderEl = document.getElementById('pay-card-holder');
+    const numEl = document.getElementById('pay-card-number');
+    const expEl = document.getElementById('pay-card-expiry');
+    const cvvEl = document.getElementById('pay-card-cvv');
+
+    payment = {
+      gateway: 'sandbox-card',
+      cardHolder: holderEl.value.trim(),
+      cardNumber: numEl.value.trim(),
+      expiry: expEl.value.trim(),
+      cvv: cvvEl.value.trim(),
+    };
+
+    if (payment.cardHolder.length < 2) {
+      showPaymentError('Please enter the name on the card, or click "Fill Sandbox Test Card".', holderEl);
+      return;
+    }
+    if (payment.cardNumber.replace(/\D/g, '').length < 13) {
+      showPaymentError('Please enter a valid card number, or click "Fill Sandbox Test Card".', numEl);
+      return;
+    }
+    if (!/^\d{2}\s*\/\s*\d{2}$/.test(payment.expiry)) {
+      showPaymentError('Please enter the expiry date in MM/YY format.', expEl);
+      return;
+    }
+    if (payment.cvv.replace(/\D/g, '').length < 3) {
+      showPaymentError('Please enter a valid 3 or 4 digit CVV.', cvvEl);
+      return;
+    }
+  } else {
+    const mobileEl = document.getElementById('pay-wallet-mobile');
+    const walletName = state.paymentGateway === 'sandbox-gcash' ? 'GCash' : 'Maya';
+    payment = {
+      gateway: state.paymentGateway,
+      walletMobile: mobileEl.value.trim(),
+    };
+    const digits = payment.walletMobile.replace(/\D/g, '');
+    if (!/^(09\d{9}|639\d{9})$/.test(digits)) {
+      showPaymentError(`Enter a valid 11-digit ${walletName} mobile number (e.g. 09171234567).`, mobileEl);
+      return;
+    }
+  }
 
   submitBtn.disabled = true;
   submitBtn.textContent = 'Authorizing Payment & Reserving Stock...';
@@ -780,8 +878,7 @@ async function handlePaymentSubmit(e) {
     )}). Your items have been deducted from live boutique inventory and queued for dispatch to ${order.shippingAddress.city}.`;
     document.getElementById('checkout-modal').classList.remove('hidden');
   } catch (err) {
-    errEl.textContent = err.message || 'Payment authorization failed.';
-    errEl.classList.remove('hidden');
+    showPaymentError(err.message || 'Payment authorization failed.');
   } finally {
     submitBtn.disabled = false;
     renderPaymentSummary();
@@ -1163,6 +1260,14 @@ document.getElementById('btn-fill-test-card').addEventListener('click', () => {
     document.getElementById('ship-city').value = 'Metro Manila';
   }
   showToast('Sandbox Visa test card & sample address populated');
+});
+document.getElementById('pay-card-number').addEventListener('input', (e) => {
+  const digits = e.target.value.replace(/\D/g, '').slice(0, 19);
+  e.target.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+});
+document.getElementById('pay-card-expiry').addEventListener('input', (e) => {
+  const digits = e.target.value.replace(/\D/g, '').slice(0, 4);
+  e.target.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
 });
 document.getElementById('payment-form').addEventListener('submit', handlePaymentSubmit);
 

@@ -437,7 +437,7 @@
 
       <div class="hidden" id="payment-auth-fallback"></div>
 
-      <form id="payment-form" class="payment-grid">
+      <form id="payment-form" class="payment-grid" novalidate>
         <div class="payment-left">
           <h3 class="pay-subhead">1. Delivery Details</h3>
           <div class="form-row-2">
@@ -488,7 +488,7 @@
             <div class="form-row-2">
               <div class="field">
                 <label for="pay-card-expiry">Expiry (MM/YY)</label>
-                <input id="pay-card-expiry" type="text" placeholder="12/29" />
+                <input id="pay-card-expiry" type="text" inputmode="numeric" maxlength="5" placeholder="12/29" />
               </div>
               <div class="field">
                 <label for="pay-card-cvv">CVV</label>
@@ -504,8 +504,6 @@
             </div>
             <p class="wallet-note">Instant e-wallet sandbox authorization with immediate order receipt.</p>
           </div>
-
-          <div class="form-error hidden" id="payment-error" role="alert"></div>
         </div>
 
         <div class="payment-right">
@@ -523,6 +521,7 @@
             <span>Total Due</span>
             <strong id="pay-summary-total">$0</strong>
           </div>
+          <div class="form-error hidden" id="payment-error" role="alert"></div>
           <button type="submit" class="btn btn-crimson btn-full" id="btn-pay-submit">Authorize &amp; Pay</button>
         </div>
       </form>
